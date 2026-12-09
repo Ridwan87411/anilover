@@ -15,13 +15,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; width: 100%; max-width: 100%; }
-body { margin: 0; min-width: 320px; min-height: 100vh; width: 100%; max-width: 100%; overflow-x: hidden; }
+html { scroll-behavior: smooth; width: 100%; max-width: 100%; overflow-x: hidden; }
+body { margin: 0; min-width: 0; min-height: 100vh; width: 100%; max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 #root { width: 100%; max-width: 100%; min-height: 100vh; }
-* { scrollbar-width: thin; scrollbar-color: #477b65 #09251e; }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #09251e; }
-::-webkit-scrollbar-thumb { border-radius: 999px; background: #477b65; }
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -526,15 +524,15 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
   .full-pet-details { grid-template-columns: 1fr 1fr; }
   .pet-card-footer { align-items: flex-end; }
   .checkout-grid, .payment-options { grid-template-columns: 1fr; }
-  .account-backdrop { padding: 12px; }
-  .account-modal { width: 100%; border-radius: 18px; }
+  .account-backdrop { align-items: flex-start; height: 100dvh; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  .account-modal { width: 100%; max-height: calc(100dvh - 20px); border-radius: 18px; }
   .account-modal form { padding-inline: 16px; }
   .account-title-row { width: 100%; }
   .account-title-row h2 { font-size: clamp(1.55rem, 8vw, 2rem); }
   .account-title-row p { max-width: 100%; overflow-wrap: anywhere; }
   .account-tabs button { padding-inline: 7px; font-size: .74rem; }
   .account-fields { grid-template-columns: minmax(0, 1fr); }
-  .account-fields input, .account-fields textarea { max-width: 100%; }
+  .account-fields input, .account-fields textarea { max-width: 100%; font-size: 16px; }
   .account-form-actions { justify-content: stretch; }
   .account-form-actions button { flex: 1 1 120px; }
   .address-field { grid-column: auto; }
