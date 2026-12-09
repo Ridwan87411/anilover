@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUYER
+  SELLER
+  DELIVERY
+  VERIFICATION
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+}
+
+enum ListingStatus {
+  ACTIVE
+  PAUSED
+  SOLD_OUT
+  REMOVED
+}
+
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  ASSIGNED
+  PICKED_UP
+  DELIVERED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  passwordHash      String
+  name              String
+  phone             String?
+  address           String?
+  petType           String?
+  careYears         Int?
+  photoUrl          String?
+  role              Role
+  canBuy            Boolean             @default(false)
+  canSell           Boolean             @default(false)
+  status            UserStatus          @default(ACTIVE)
+  nidNumber         String?             @unique
+  nidFrontUrl       String?
+  nidBackUrl        String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  listings          PetListing[]
+  buyerOrders       Order[]             @relation("BuyerOrders")
+  deliveryOrders    Order[]             @relation("DeliveryOrders")
+  applications      JobApplication[]
+  notifications     Notification[]
+  favorites         Favorite[]
+
+  @@index([role, status])
+}
+
+model PetListing {
+  id             String        @id @default(cuid())
+  sellerId       String
+  seller         User          @relation(fields: [sellerId], references: [id])
+  type           String
+  name           String
+  age            String
+  description    String?
+  quality        String
+  skills         String?
+  price          Decimal       @db.Decimal(12, 2)
+  stock          Int
+  vaccinated     Boolean       @default(false)
+  pickupLocation String
+  imageUrl       String
+  imageUrls      String[]      @default([])
+  status         ListingStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  orders         Order[]
+  favorites      Favorite[]
+
+  @@index([status, type])
+  @@index([sellerId])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  buyerId         String
+  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  listingId       String
+  listing         PetListing  @relation(fields: [listingId], references: [id])
+  deliveryId      String?
+  delivery        User?       @relation("DeliveryOrders", fields: [deliveryId], references: [id])
+  customerName    String
+  phone           String
+  deliveryAddress String
+  quantity        Int
+  unitPrice       Decimal     @db.Decimal(12, 2)
+  total           Decimal     @db.Decimal(12, 2)
+  paymentMethod   String
+  status          OrderStatus @default(PENDING)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([buyerId, createdAt])
+  @@index([deliveryId, status])
+  @@index([listingId])
+}
+
+model JobApplication {
+  id                String            @id @default(cuid())
+  applicantId       String?
+  applicant         User?             @relation(fields: [applicantId], references: [id])
+  role              Role
+  name              String
+  email             String
+  phone             String
+  location          String
+  nidNumber         String
+  institution       String
+  education         String
+  about             String
+  petExperience     String?
+  nidFrontUrl       String
+  nidBackUrl        String
+  cvUrl             String
+  status            ApplicationStatus @default(PENDING)
+  reviewedById      String?
+  reviewedAt        DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([role, status])
+  @@index([email])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model Favorite {
+  userId    String
+  listingId String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing   PetListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+
+  @@id([userId, listingId])
+  @@index([listingId])
+}
