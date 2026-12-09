@@ -13,7 +13,16 @@ async function bootstrap() {
   app.use(json({ limit: '25mb' }))
   app.use(urlencoded({ extended: true, limit: '25mb' }))
   app.use(helmet())
-  app.enableCors({ origin: config.get('FRONTEND_URL', 'http://localhost:5173'), credentials: true })
+  const frontendOrigins = config
+    .get('FRONTEND_URL', 'http://localhost:5173')
+    .split(',')
+    .map((origin: string) => origin.trim())
+    .filter(Boolean)
+
+  app.enableCors({
+    origin: frontendOrigins,
+    credentials: true,
+  })
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))
   const document = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('AniLover API').setVersion('1.0').addBearerAuth().build())
   SwaggerModule.setup('docs', app, document)
