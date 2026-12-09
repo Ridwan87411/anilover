@@ -4,7 +4,8 @@
     "backend": {
       "root": "backend/",
       "framework": "nestjs",
-      "installCommand": "npm install",
+      "entrypoint": "src/main.ts",
+      "installCommand": "npm ci",
       "buildCommand": "npm run build"
     },
     "frontend": {
