@@ -20,6 +20,7 @@ export default function App() {
   const [authOpen, setAuthOpen] = useState(false)
   const [careerOpen, setCareerOpen] = useState(false)
   const [employeeOpen, setEmployeeOpen] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [buyerProfile, setBuyerProfile] = useState(emptyBuyer)
   const [buyerLoggedIn, setBuyerLoggedIn] = useState(false)
   const [checkingSession, setCheckingSession] = useState(true)
@@ -83,7 +84,8 @@ export default function App() {
       <header className="site-header">
         <Brand />
         <nav aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#trust">Our promise</a><button className="nav-link" type="button" onClick={() => setCareerOpen(true)}>Careers</button><button className="nav-link" type="button" onClick={() => setEmployeeOpen(true)}>Employee</button></nav>
-        <div className="header-actions"><button className="button-small" onClick={() => openAuth('signup')}>Join AniLover</button></div>
+        <div className="header-actions"><button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen((open) => !open)}><span></span><span></span><span></span></button><button className="button-small" onClick={() => openAuth('signup')}>Join AniLover</button></div>
+        {mobileNavOpen && <div className="mobile-nav" aria-label="Mobile navigation"><a href="#how-it-works" onClick={() => setMobileNavOpen(false)}>How it works</a><a href="#trust" onClick={() => setMobileNavOpen(false)}>Our promise</a><button type="button" onClick={() => { setMobileNavOpen(false); setCareerOpen(true) }}>Careers</button><button type="button" onClick={() => { setMobileNavOpen(false); setEmployeeOpen(true) }}>Employee</button></div>}
       </header>
       <main>
         <section className="hero">

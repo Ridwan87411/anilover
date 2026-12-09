@@ -51,6 +51,7 @@ nav a, .nav-link { text-decoration: none; color: #4e685f; font-weight: 600; font
 nav a:hover, .nav-link:hover { color: var(--green); }
 .nav-link { border: 0; background: transparent; padding: 0; }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.mobile-menu-toggle, .mobile-nav { display: none; }
 .button-ghost, .text-button { border: 0; background: transparent; color: var(--green); font-weight: 700; }
 .button-small { border: 0; border-radius: 999px; background: var(--green); color: white; padding: 11px 19px; font-weight: 700; }
 
@@ -235,6 +236,11 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
 @media (max-width: 760px) {
   .site-header { grid-template-columns: 1fr auto; padding: 0 18px; }
   nav { display: none; }
+  .mobile-menu-toggle { width: 38px; height: 38px; display: grid; place-content: center; gap: 4px; border: 1px solid rgba(191,220,193,.3); border-radius: 10px; background: rgba(255,255,255,.08); color: #e4efe1; }
+  .mobile-menu-toggle span { display: block; width: 16px; height: 2px; border-radius: 999px; background: currentColor; }
+  .mobile-nav { position: absolute; z-index: 20; top: calc(100% + 8px); left: 14px; right: 14px; display: grid; gap: 4px; padding: 10px; border: 1px solid rgba(191,220,193,.25); border-radius: 14px; background: rgba(8,34,27,.98); box-shadow: 0 16px 35px rgba(2,17,12,.3); }
+  .mobile-nav a, .mobile-nav button { display: block; width: 100%; border: 0; border-radius: 9px; background: transparent; color: #e4efe1; padding: 11px 12px; text-align: left; text-decoration: none; font-size: .88rem; font-weight: 700; }
+  .mobile-nav a:hover, .mobile-nav button:hover { background: rgba(255,255,255,.1); color: #f0a464; }
   .button-ghost { display: none; }
   .hero { grid-template-columns: 1fr; padding: 50px 20px 60px; }
   .hero-copy { text-align: center; padding: 0; }
@@ -836,6 +842,7 @@ footer .brand, footer > a { color: #dcebd9; }
   body { overflow-x: hidden; }
   #root, #top, .hero, .hero-copy, .headline-wrap { width: 100%; max-width: 100%; min-width: 0; }
   .site-header, .market-header, .seller-header, .employee-header { min-height: 66px; padding: 10px 14px; }
+  .header-actions { gap: 6px; }
   .site-header .brand, .market-header .brand, .seller-header .brand, .employee-header .brand { font-size: 1.05rem; }
   .site-header .brand-mark, .market-header .brand-mark, .seller-header .brand-mark, .employee-header .brand-mark { width: 34px; height: 34px; }
   .button-small { padding: 9px 12px; font-size: .75rem; }
