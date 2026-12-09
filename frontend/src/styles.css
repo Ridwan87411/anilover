@@ -505,12 +505,13 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
 }
 
 @media (max-width: 590px) {
-  .market-header { padding: 10px 16px; }
+  .market-header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
+  .market-header .brand { min-width: 0; gap: 6px; }
   .buyer-profile { min-width: 0; gap: 5px; }
   .buyer-profile > span { display: none; }
-  .buyer-profile .account-trigger { display: grid; min-width: 0; max-width: 84px; padding: 3px 4px; font-size: .68rem; }
-  .buyer-profile .account-trigger strong, .buyer-profile .account-trigger small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .buyer-profile .account-trigger small { font-size: .62rem; }
+  .buyer-profile .account-trigger { display: grid; min-width: 0; max-width: 88px; padding: 5px 6px; border: 1px solid rgba(191,220,193,.3); border-radius: 8px; background: rgba(255,255,255,.08); color: #e4efe1; font-size: .68rem; }
+  .buyer-profile .account-trigger strong { display: none; }
+  .buyer-profile .account-trigger small { display: block; overflow: hidden; color: #e4efe1; font-size: .68rem; white-space: nowrap; text-overflow: ellipsis; }
   .buyer-profile .logout-button { padding: 7px 9px; font-size: .68rem; white-space: nowrap; }
   .market-main { padding-inline: 14px; }
   .market-intro { min-height: 280px; padding-inline: 4px; }
