@@ -206,6 +206,18 @@ export default function PetMarketplace({ user, onUpdateUser, onLogout }) {
   const [orders, setOrders] = useState([])
 
   useEffect(() => {
+    if (!accountOpen) return undefined
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+    }
+  }, [accountOpen])
+
+  useEffect(() => {
     Promise.all([api('/pets'), api('/orders/mine'), api('/favorites')]).then(([petRows, orderRows, favoriteRows]) => {
       setAllPets(petRows.map(mapPet))
       setOrders(orderRows.map(mapOrder))

@@ -530,7 +530,7 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
   .full-pet-details { grid-template-columns: 1fr 1fr; }
   .pet-card-footer { align-items: flex-end; }
   .checkout-grid, .payment-options { grid-template-columns: 1fr; }
-  .account-backdrop { align-items: flex-start; height: 100dvh; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  .account-backdrop { align-items: flex-start; height: 100dvh; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
   .account-modal { width: 100%; max-height: calc(100dvh - 20px); border-radius: 18px; }
   .account-modal form { padding-inline: 16px; }
   .account-title-row { width: 100%; }
