@@ -3,15 +3,13 @@
   "services": {
     "backend": {
       "root": "backend/",
-      "framework": "nestjs",
       "entrypoint": "src/main.ts",
       "installCommand": "npm ci",
       "buildCommand": "npm run build"
     },
     "frontend": {
       "root": "frontend/",
-      "framework": "vite",
-      "installCommand": "npm install",
+      "installCommand": "npm ci",
       "buildCommand": "npm run build"
     }
   },
