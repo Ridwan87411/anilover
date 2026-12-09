@@ -15,8 +15,13 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+html { scroll-behavior: smooth; width: 100%; max-width: 100%; }
+body { margin: 0; min-width: 320px; min-height: 100vh; width: 100%; max-width: 100%; overflow-x: hidden; }
+#root { width: 100%; max-width: 100%; min-height: 100vh; }
+* { scrollbar-width: thin; scrollbar-color: #477b65 #09251e; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #09251e; }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: #477b65; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -301,7 +306,7 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
 }
 
 /* Buyer marketplace */
-.marketplace-page { min-height: 100vh; background: #edf7ee; color: var(--ink); }
+.marketplace-page { width: 100%; max-width: 100%; min-height: 100vh; overflow-x: clip; background: #edf7ee; color: var(--ink); }
 .market-header { position: sticky; top: 0; z-index: 30; min-height: 76px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 10px clamp(22px, 5vw, 72px); background: rgba(248,253,248,.94); border-bottom: 1px solid #cfe3d3; backdrop-filter: blur(12px); }
 .market-static-brand { cursor: default; user-select: none; }
 .market-header nav { display: flex; align-items: center; gap: 30px; }
@@ -529,7 +534,7 @@ footer > a { color: var(--green); font-weight: 700; text-underline-offset: 3px; 
 }
 
 /* Seller dashboard */
-.seller-page { min-height: 100vh; background: #edf7ee; }
+.seller-page { width: 100%; max-width: 100%; min-height: 100vh; overflow-x: clip; background: #edf7ee; }
 .seller-header { position: sticky; top: 0; z-index: 30; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px clamp(22px, 5vw, 72px); background: rgba(248,253,248,.95); border-bottom: 1px solid #cfe3d3; backdrop-filter: blur(12px); }
 .seller-user { display: flex; align-items: center; gap: 10px; }
 .seller-user > span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #d2ead7; color: var(--green); font-weight: 800; font-size: .78rem; }
